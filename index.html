@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stiefelhidde Hütte</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; }
+        header { text-align: center; margin-bottom: 20px; }
+        .map-container { width: 100%; height: 400px; }
+        footer { margin-top: 20px; text-align: center; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Welcome to Stiefelhidde Hütte</h1>
+        <p>Your perfect getaway in the mountains!</p>
+    </header>
+
+    <section>
+        <h2>Location</h2>
+        <div class="map-container" id="map"></div>
+        <script>
+            function initMap() {
+                var location = {lat: 46.5864, lng: 11.9504}; // Replace with actual location coordinates
+                var map = new google.maps.Map(document.getElementById('map'), {
+                    zoom: 15,
+                    center: location
+                });
+                var marker = new google.maps.Marker({
+                    position: location,
+                    map: map
+                });
+            }
+        </script>
+        <script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+    </section>
+
+    <section>
+        <h2>Reviews</h2>
+        <p>"Absolutely amazing experience! The best place to relax." - Visitor</p>
+        <p>"A hidden gem in the mountains! Highly recommend." - Traveler</p>
+        <p>Add your review: <input type="text" placeholder="Your review here..."></p>
+    </section>
+
+    <section>
+        <h2>Opening Hours</h2>
+        <p>Monday to Friday: 9 AM - 5 PM</p>
+        <p>Saturday & Sunday: 10 AM - 6 PM</p>
+    </section>
+
+    <section>
+        <h2>Contact Information</h2>
+        <p>Email: contact@stiefelhidde.com</p>
+        <p>Phone: +123 456 7890</p>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Stiefelhidde Hütte</p>
+    </footer>
+</body>
+</html>
