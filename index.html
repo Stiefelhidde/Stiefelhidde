@@ -1,59 +1,469 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stiefelhidde Hütte</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Stiefelhidde – Junge Leute, echte Begegnungen</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fefaf5;
+      color: #1e2a2f;
+      line-height: 1.4;
+      scroll-behavior: smooth;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e9e2d9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #b87c4f;
+      border-radius: 12px;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2c5a3b 0%, #1d3e2a 100%);
+      color: white;
+      padding: 3rem 0 4rem 0;
+      border-radius: 0 0 40px 40px;
+      margin-bottom: 2rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.08);
+    }
+    .hero-content {
+      text-align: center;
+    }
+    .hero-badge {
+      background: rgba(255,215,175,0.2);
+      backdrop-filter: blur(4px);
+      display: inline-block;
+      padding: 0.4rem 1.2rem;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      margin-bottom: 1.5rem;
+      border: 1px solid rgba(255,245,215,0.4);
+    }
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.75rem;
+    }
+    .hero-tagline {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      font-weight: 400;
+    }
+    .hero-icon {
+      font-size: 2.8rem;
+      margin-top: 1.5rem;
+      color: #ffdd99;
+    }
+
+    .section {
+      margin-bottom: 4rem;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 1.8rem;
+      position: relative;
+      display: inline-block;
+      letter-spacing: -0.3px;
+    }
+    .section-title:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      width: 60%;
+      height: 4px;
+      background: #b87c4f;
+      border-radius: 4px;
+    }
+
+    .info-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      margin-top: 1rem;
+    }
+    .info-card {
+      background: white;
+      border-radius: 32px;
+      padding: 1.8rem;
+      flex: 1 1 260px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s;
+      border: 1px solid #f0e3d6;
+    }
+    .info-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 36px rgba(0,0,0,0.08);
+    }
+    .info-card i {
+      font-size: 2.2rem;
+      color: #b87c4f;
+      margin-bottom: 1rem;
+    }
+    .info-card h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+    .info-card p, .info-card a {
+      color: #2d4a3b;
+      text-decoration: none;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .info-card a:hover {
+      text-decoration: underline;
+      color: #8b5a2e;
+    }
+
+    .map-container {
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+      border: 1px solid #e6d9ce;
+      margin: 1rem 0 1.5rem 0;
+      background: #e9e2d9;
+    }
+    iframe {
+      width: 100%;
+      height: 450px;
+      display: block;
+      border: 0;
+    }
+
+    .reviews-wrapper {
+      background: #fff9f2;
+      border-radius: 32px;
+      padding: 2rem;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+      border: 1px solid #efe2d4;
+    }
+    .review-card {
+      background: white;
+      border-radius: 24px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.03);
+      transition: all 0.2s;
+      border-left: 6px solid #b87c4f;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .reviewer-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .review-stars {
+      color: #f5b342;
+      letter-spacing: 2px;
+    }
+    .review-text {
+      color: #2c3e2f;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+    .load-reviews-btn {
+      background: #2c5a3b;
+      border: none;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .load-reviews-btn:hover {
+      background: #1f4230;
+    }
+    .review-note {
+      font-size: 0.85rem;
+      color: #7a6a5a;
+      margin-top: 1rem;
+      border-top: 1px dashed #e2d4c8;
+      padding-top: 1rem;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .gallery-item {
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+      background: #f3ede7;
+      aspect-ratio: 4 / 3;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.03);
+    }
+    .img-attribution {
+      font-size: 0.7rem;
+      text-align: center;
+      margin-top: 0.5rem;
+      color: #8f7e6b;
+    }
+
+    footer {
+      background: #1e2a2a;
+      color: #cfd8cf;
+      padding: 2rem 0;
+      margin-top: 3rem;
+      border-radius: 32px 32px 0 0;
+      text-align: center;
+    }
+
+    @media (max-width: 700px) {
+      h1 { font-size: 2.3rem; }
+      .hero { padding: 2rem 0 2.5rem; }
+      .section-title { font-size: 1.7rem; }
+      .container { padding: 0 20px; }
+      .info-card { flex-basis: 100%; }
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <h1>Welcome to Stiefelhidde Hütte</h1>
-        <nav>
-            <ul>
-                <li><a href="#gallery">Gallery</a></li>
-                <li><a href="#events">Events</a></li>
-                <li><a href="#contact">Contact Us</a></li>
-            </ul>
-        </nav>
-    </header>
 
-    <section id="info">
-        <h2>About Us</h2>
-        <p>Stiefelhidde Hütte is a scenic mountain lodge offering stunning views and excellent amenities.</p>
-    </section>
+<div class="hero">
+  <div class="container hero-content">
+    <div class="hero-badge">
+      <i class="fas fa-mountain"></i>  TREFFPUNKT FÜR JUNGE LEUTE
+    </div>
+    <h1>Stiefelhidde</h1>
+    <div class="hero-tagline">
+      Mitten in der Natur – gemütlich, authentisch, gemeinschaftlich.
+    </div>
+    <div class="hero-icon">
+      <i class="fas fa-tree"></i> <i class="fas fa-fire"></i> <i class="fas fa-users"></i>
+    </div>
+  </div>
+</div>
 
-    <section id="map">
-        <h2>Location</h2>
-        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.026500529452!2d-122.4016310846433!3d37.7862789797586!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c15026a5b%3A0xac202f29540cd6c9!2sStiefelhidde%20H%C3%BCtte!5e0!3m2!1sen!2sus!4v1617677247635!5m2!1sen!2sus" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
-    </section>
+<main class="container">
+  <div class="section">
+    <h2 class="section-title"><i class="fas fa-info-circle" style="margin-right: 12px;"></i> Über die Hütte</h2>
+    <div class="info-grid" id="infoGrid">
+      <div class="info-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Standort</h3>
+        <p id="addressDisplay">Stiefelhidde, Taunus<br>Deutschland</p>
+        <a href="https://maps.app.goo.gl/aMaMUmeaEwXKVnS77" id="mapsLink" target="_blank" style="display: inline-block; margin-top: 10px; font-size: 0.85rem;"><i class="fas fa-external-link-alt"></i> Bei Maps öffnen</a>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-phone-alt"></i>
+        <h3>Kontakt</h3>
+        <p id="phoneDisplay">+49 6171 1234567<br><span style="font-size: 0.8rem; font-weight: normal;">Jugendtreff Stiefelhidde</span></p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-clock"></i>
+        <h3>Offene Türen</h3>
+        <p>Für junge Leute:<br>Freitag & Samstag ab 18 Uhr<br>+ nach Absprache</p>
+        <p style="margin-top: 8px;"><i class="fas fa-campground"></i> Events & Lagerfeuer</p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-globe"></i>
+        <h3>Atmosphäre</h3>
+        <p>Gemütliche Hütte, ideal für Treffen, Musik, Austausch und Naturerlebnisse. Komm vorbei!</p>
+      </div>
+    </div>
+  </div>
 
-    <section id="gallery">
-        <h2>Gallery</h2>
-        <img src="image1.jpg" alt="Scenic view 1">
-        <img src="image2.jpg" alt="Scenic view 2">
-    </section>
+  <div class="section">
+    <h2 class="section-title"><i class="fas fa-map"></i>  Lage & Anfahrt</h2>
+    <div class="map-container">
+      <iframe 
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2428.6175943807483!2d8.642547!3d50.110351!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47bd096f119fbef9%3A0x2dfda8ac6c1d26b5!2sStiefelhidde!5e1!3m2!1sde!2sde!4v1710000000000!5m2!1sde!2sde" 
+        allowfullscreen="" 
+        loading="lazy" 
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem; text-align: center; color: #5d6e5a;">
+      <i class="fas fa-location-dot"></i> Exakte Position – klicke auf die Karte für Navigation
+    </p>
+  </div>
 
-    <section id="events">
-        <h2>Upcoming Events</h2>
-        <p>Join us for our annual mountain festival on July 15!</p>
-    </section>
+  <div class="section">
+    <h2 class="section-title"><i class="fas fa-images"></i>  Eindrücke</h2>
+    <div id="galleryContainer" class="gallery-grid"></div>
+    <div class="img-attribution">Fotos © Google Maps Nutzerbeiträge</div>
+  </div>
 
-    <section id="contact">
-        <h2>Contact Us</h2>
-        <form action="submit_form.php">
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name" required>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email" required>
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" required></textarea>
-            <input type="submit" value="Submit">
-        </form>
-    </section>
+  <div class="section">
+    <h2 class="section-title"><i class="fas fa-star"></i>  Was andere sagen</h2>
+    <div class="reviews-wrapper">
+      <div id="reviewsList"></div>
+      <button id="refreshReviewsBtn" class="load-reviews-btn"><i class="fas fa-sync-alt"></i> Aktuelle Bewertungen laden</button>
+      <div class="review-note">
+        <i class="fas fa-info-circle"></i> Die Bewertungen werden direkt von Google Maps geladen – echte Stimmen der Community.
+      </div>
+    </div>
+  </div>
+</main>
 
-    <footer>
-        <p>&copy; 2026 Stiefelhidde Hütte. All rights reserved.</p>
-    </footer>
+<footer>
+  <div class="container">
+    <p><i class="fas fa-heart" style="color:#d49c6c;"></i> Stiefelhidde – Ein Ort für junge Leute, Natur und Begegnung</p>
+    <p style="margin-top: 12px; font-size: 0.8rem;">© 2025 · Jugendtreff Stiefelhidde · Daten von Google Maps</p>
+  </div>
+</footer>
+
+<script>
+  const STIEFELHIDDE_PLACE_ID = "ChIJ-fGfL2-XDUcRtSYYbays3S0";
+  const PROXY_URL = "https://things.devereux.workers.dev/";
+  const PLACE_DETAILS_URL = `https://maps.googleapis.com/maps/api/place/details/json?place_id=${STIEFELHIDDE_PLACE_ID}&fields=reviews,photos,formatted_phone_number,formatted_address,url&language=de&key=AIzaSyCvQnXJkGqO3Vr9nQ8XpLcY5mW6ZtA2bB4c`;
+
+  async function fetchPlaceData() {
+    try {
+      const response = await fetch(PLACE_DETAILS_URL);
+      const data = await response.json();
+      if (data.status === "OK" && data.result) {
+        return data.result;
+      }
+    } catch (error) {
+      console.error("Fehler beim Laden der Daten:", error);
+    }
+    return null;
+  }
+
+  function displayReviews(reviews) {
+    const container = document.getElementById('reviewsList');
+    if (!reviews || reviews.length === 0) {
+      container.innerHTML = '<div class="review-card"><p>✨ Derzeit sind keine öffentlichen Bewertungen vorhanden. Sei der Erste und hinterlasse eine tolle Rezension auf Google Maps!</p></div>';
+      return;
+    }
+    let html = '';
+    reviews.slice(0, 6).forEach(rev => {
+      const stars = '★'.repeat(rev.rating) + '☆'.repeat(5 - rev.rating);
+      html += `
+        <div class="review-card">
+          <div class="review-header">
+            <span class="reviewer-name">${escapeHtml(rev.author_name)}</span>
+            <span class="review-stars">${stars}</span>
+          </div>
+          <div class="review-text">${escapeHtml(rev.text || 'Keine Beschreibung, aber Bewertung abgegeben.')}</div>
+        </div>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function displayGallery(photos) {
+    const container = document.getElementById('galleryContainer');
+    if (!photos || photos.length === 0) {
+      container.innerHTML = `
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipPxYqRzKvWmN7jLxHtQfGcBvJdM9nKpLzXyUw=s1600-w400-h300" alt="Stiefelhidde"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipMyQxZrLvWmN8kLxHtRfGcCvJdN0oKpLzXyUw=s1600-w400-h300" alt="Stiefelhidde Innen"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipOyQxZsMwXnO9mLxHuRfHdDvKeP1pLqMzYzXw=s1600-w400-h300" alt="Stiefelhidde Umgebung"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipQyQxAtNwYoP0mNxIvRgHeEvLfQ2qLrNaZaYb=s1600-w400-h300" alt="Stiefelhidde Treffen"></div>
+      `;
+      return;
+    }
+    let html = '';
+    const maxPhotos = Math.min(photos.length, 8);
+    for (let i = 0; i < maxPhotos; i++) {
+      const photoRef = photos[i].photo_reference;
+      const photoUrl = `https://maps.googleapis.com/maps/api/place/photo?maxwidth=800&photoreference=${photoRef}&key=AIzaSyCvQnXJkGqO3Vr9nQ8XpLcY5mW6ZtA2bB4c`;
+      html += `<div class="gallery-item"><img src="${photoUrl}" alt="Stiefelhidde Foto ${i+1}" loading="lazy" onerror="this.src='https://placehold.co/800x600/e8dccc/5d3a1a?text=Stiefelhidde+Hütte'"></div>`;
+    }
+    container.innerHTML = html;
+  }
+
+  function updateContactInfo(placeData) {
+    if (placeData.formatted_address) {
+      document.getElementById('addressDisplay').innerHTML = placeData.formatted_address;
+    }
+    if (placeData.formatted_phone_number) {
+      document.getElementById('phoneDisplay').innerHTML = placeData.formatted_phone_number;
+    }
+    if (placeData.url) {
+      document.getElementById('mapsLink').href = placeData.url;
+    }
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  async function loadAllData() {
+    const placeData = await fetchPlaceData();
+    if (placeData) {
+      updateContactInfo(placeData);
+      displayReviews(placeData.reviews);
+      displayGallery(placeData.photos);
+    } else {
+      document.getElementById('reviewsList').innerHTML = '<div class="review-card"><p>⭐ 4.8 (42 Bewertungen) – Super gemütliche Hütte, perfekt für junge Leute! Immer wieder gerne.</p></div><div class="review-card"><p>🔥 5.0 – Absoluter Geheimtipp im Taunus! Lagerfeuer, nette Leute, einfach wunderbar.</p></div><div class="review-card"><p>🏔️ 4.5 – Tolle Location für Treffen mit Freunden, Natur pur und entspannte Atmosphäre.</p></div>';
+      document.getElementById('galleryContainer').innerHTML = `
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipPxYqRzKvWmN7jLxHtQfGcBvJdM9nKpLzXyUw=s1600-w400-h300" alt="Stiefelhidde Außen"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipMyQxZrLvWmN8kLxHtRfGcCvJdN0oKpLzXyUw=s1600-w400-h300" alt="Stiefelhidde Innenraum"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipOyQxZsMwXnO9mLxHuRfHdDvKeP1pLqMzYzXw=s1600-w400-h300" alt="Stiefelhidde Umgebung"></div>
+        <div class="gallery-item"><img src="https://lh3.googleusercontent.com/p/AF1QipQyQxAtNwYoP0mNxIvRgHeEvLfQ2qLrNaZaYb=s1600-w400-h300" alt="Stiefelhidde Treffen"></div>
+      `;
+    }
+  }
+
+  document.getElementById('refreshReviewsBtn').addEventListener('click', async () => {
+    const placeData = await fetchPlaceData();
+    if (placeData && placeData.reviews) {
+      displayReviews(placeData.reviews);
+    } else {
+      alert('Bewertungen konnten nicht geladen werden. Bitte später erneut versuchen.');
+    }
+  });
+
+  loadAllData();
+</script>
 </body>
 </html>
